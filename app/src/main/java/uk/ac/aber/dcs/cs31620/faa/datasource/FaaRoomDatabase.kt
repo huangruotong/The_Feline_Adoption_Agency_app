@@ -1,6 +1,7 @@
 package uk.ac.aber.dcs.cs31620.faa.datasource
 
 import android.content.Context
+import androidx.core.view.WindowInsetsCompat
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -13,13 +14,23 @@ import uk.ac.aber.dcs.cs31620.faa.datasource.util.GenderConverter
 import uk.ac.aber.dcs.cs31620.faa.datasource.util.LocalDateTimeConverter
 import uk.ac.aber.dcs.cs31620.faa.model.Cat
 import uk.ac.aber.dcs.cs31620.faa.model.CatDao
+import uk.ac.aber.dcs.cs31620.faa.model.Fosterer
+import uk.ac.aber.dcs.cs31620.faa.model.FostererDao
 import uk.ac.aber.dcs.cs31620.faa.model.Gender
 import java.time.LocalDateTime
 
-@Database(entities = [Cat::class], version = 1)
+//@Database(entities = [Cat::class], version = 1)
+//TypeConverters(LocalDateTimeConverter::class, GenderConverter::class)
+//abstract class FaaRoomDatabase : RoomDatabase() {
+//    abstract fun catDao(): CatDao
+
+@Database(entities = [Cat::class, Fosterer::class], version = 2, exportSchema = false)
 @TypeConverters(LocalDateTimeConverter::class, GenderConverter::class)
-abstract class FaaRoomDatabase : RoomDatabase() {
+abstract class FaaRoomDatabase : RoomDatabase(){
     abstract fun catDao(): CatDao
+    abstract fun fostererDao(): FostererDao
+
+
 
     companion object {
         private var instance: FaaRoomDatabase? = null
@@ -119,6 +130,28 @@ abstract class FaaRoomDatabase : RoomDatabase() {
 
             val dao = instance.catDao()
             dao.insertMultipleCats(catList)
+
+            val fostererList = listOf(
+                Fosterer(
+                    name = "Ruotong",
+                    phoneNumber = "0123456789",
+                    region = "Ceredigion",
+                    latitude = 52.415,
+                    longitude = -4.083
+                ),
+                Fosterer(
+                    name = "Jane Doe",
+                    phoneNumber = "0987654321",
+                    region = "Ceredigion",
+                    latitude = 52.415,
+                    longitude = -4.085
+                )
+            )
+            val catDao = instance.catDao()
+            catDao.insertMultipleCats(catList)
+
+            val fostererDao = instance.fostererDao()
+            fostererList.forEach{ fostererDao.insert(it)}
 
         }
 

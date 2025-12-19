@@ -13,11 +13,18 @@ import uk.ac.aber.dcs.cs31620.faa.R
 import uk.ac.aber.dcs.cs31620.faa.datasource.FaaRepository
 import java.time.LocalDateTime
 import java.util.Locale
+import uk.ac.aber.dcs.cs31620.faa.model.Cat
+import uk.ac.aber.dcs.cs31620.faa.model.Fosterer
+
 
 const val NUM_DAYS_RECENT: Long = 30
+const val DEFAULT_DISTANCE = 20
 
 class CatsViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: FaaRepository = FaaRepository(application)
+
+    var fostererList: LiveData<List<Fosterer>> = repository.getAllFosterers()
+        private set
 
     var recentCats: LiveData<List<Cat>> = loadRecentCats()
         private set
@@ -174,4 +181,7 @@ class CatsViewModel(application: Application) : AndroidViewModel(application) {
                 // Just use a very large number
                 LocalDateTime.now().minusDays(365 * 40 - 1)
         }
+    fun getCatById(id: Int): Cat?{
+        return catList.value?.find { it.id == id }
+    }
 }

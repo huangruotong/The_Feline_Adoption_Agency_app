@@ -2,11 +2,17 @@ package uk.ac.aber.dcs.cs31620.faa.datasource
 
 import android.app.Application
 import uk.ac.aber.dcs.cs31620.faa.model.Cat
+import uk.ac.aber.dcs.cs31620.faa.model.Fosterer
 import uk.ac.aber.dcs.cs31620.faa.model.Gender
 import java.time.LocalDateTime
 
 class FaaRepository(application: Application) {
+    private val fostererDao = FaaRoomDatabase.getDatabase(application)!!.fostererDao()
     private val catDao = FaaRoomDatabase.getDatabase(application)!!.catDao()
+    fun getAllFosterers() = fostererDao.getAllFosterers()
+    suspend fun insertFosterer(fosterer: Fosterer){
+        fostererDao.insert(fosterer)
+    }
 
     suspend fun insert(cat: Cat) {
         catDao.insertSingleCat(cat)

@@ -25,6 +25,7 @@ import uk.ac.aber.dcs.cs31620.faa.ui.theme.FAATheme
 import uk.ac.aber.dcs.cs31620.faa.ui.home.HomeScreen
 import uk.ac.aber.dcs.cs31620.faa.ui.home.HomeScreenTopLevel
 import uk.ac.aber.dcs.cs31620.faa.ui.navigation.Screen
+import uk.ac.aber.dcs.cs31620.faa.ui.cats.CatDetailScreenTopLevel
 /**
  * Starting activity class. Entry point for the app.
  * @author Chris Loftus
@@ -79,5 +80,10 @@ private fun BuildNavigationGraph(
         composable(Screen.AddCat.route) {
             AddCatScreenTopLevel(navController)
         }
+        composable ( route = Screen.CatDetail.route + "/{catId}" ) { backStackEntry ->
+         val catId = backStackEntry.arguments?.getString("catId")?.toInt() ?: 0
+            CatDetailScreenTopLevel(catId, catsViewModel, navController)
+        }
+        composable (Screen.Fosterer.route)
     }
 }

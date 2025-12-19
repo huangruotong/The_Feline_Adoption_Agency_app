@@ -141,13 +141,16 @@ fun CatsScreen(
                         modifier = Modifier
                             .padding(end = 4.dp, top = 4.dp),
                         selectAction = {cat ->
-                            Toast.makeText(context, "Selected ${cat.name}",
-                                Toast.LENGTH_LONG).show()
+                            navController.navigate(Screen.CatDetail.route + "/${cat.id}")
+                            //Toast.makeText(context, "Selected ${cat.name}",
+                            //    Toast.LENGTH_LONG).show()
                         },
-                        deleteAction = {cat ->
-                            Toast.makeText(context, "Delete ${cat.name}",
-                                Toast.LENGTH_LONG).show()
-                        }
+
+                        //deleteAction = {cat ->
+                        //    Toast.makeText(context, "Delete ${cat.name}",
+                        //        Toast.LENGTH_LONG).show()
+                       // }
+
                     )
                 }
             }
