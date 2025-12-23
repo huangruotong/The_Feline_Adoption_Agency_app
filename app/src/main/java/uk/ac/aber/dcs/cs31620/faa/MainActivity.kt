@@ -26,6 +26,10 @@ import uk.ac.aber.dcs.cs31620.faa.ui.home.HomeScreen
 import uk.ac.aber.dcs.cs31620.faa.ui.home.HomeScreenTopLevel
 import uk.ac.aber.dcs.cs31620.faa.ui.navigation.Screen
 import uk.ac.aber.dcs.cs31620.faa.ui.cats.CatDetailScreenTopLevel
+import uk.ac.aber.dcs.cs31620.faa.ui.fosterers.FostererCatsScreen
+import uk.ac.aber.dcs.cs31620.faa.ui.fosterers.FostererScreen
+import uk.ac.aber.dcs.cs31620.faa.ui.theme.backgroundDark
+
 /**
  * Starting activity class. Entry point for the app.
  * @author Chris Loftus
@@ -84,6 +88,14 @@ private fun BuildNavigationGraph(
          val catId = backStackEntry.arguments?.getString("catId")?.toInt() ?: 0
             CatDetailScreenTopLevel(catId, catsViewModel, navController)
         }
-        composable (Screen.Fosterer.route)
+        composable (Screen.Fosterer.route){
+            FostererScreen(navController, catsViewModel)
+        }
+        composable ("fosterer_cats/{fostererId}"){ backStackEntry ->
+            val fostererId = backStackEntry.arguments?.getString("fostererId")?.toInt() ?: 0
+            FostererCatsScreen(navController, catsViewModel, fostererId)
+        }
+
+
     }
 }

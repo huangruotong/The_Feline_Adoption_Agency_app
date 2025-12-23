@@ -19,6 +19,8 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import uk.ac.aber.dcs.cs31620.faa.R
 import uk.ac.aber.dcs.cs31620.faa.ui.navigation.Screen
+import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.outlined.People
 
 /**
  * Creates the navigation bar displayed at the bottom of the screen.
@@ -30,19 +32,18 @@ import uk.ac.aber.dcs.cs31620.faa.ui.navigation.Screen
 fun MainPageNavigationBar(
     navController: NavController
 ) {
-    val homeSelected = rememberSaveable { mutableStateOf(true) }
 
     NavigationBar {
         // Home tab. We could use a loop but for two items seems overkill
         val navBackStackEntry by navController.currentBackStackEntryAsState()
-        val currentDestination = navBackStackEntry?.destination
-        homeSelected.value = currentDestination?.route == Screen.Home.route
+        val currentRoute = navBackStackEntry?.destination?.route
 
+        //Home tab
         NavigationBarItem(
             icon = {
                 Icon(
                     imageVector = (
-                            if (homeSelected.value)
+                            if (currentRoute == Screen.Home.route)
                                 Icons.Filled.Home
                             else
                                 Icons.Outlined.Home
@@ -51,7 +52,7 @@ fun MainPageNavigationBar(
                 )
             },
             label = { Text(stringResource(id = R.string.home)) },
-            selected = homeSelected.value,
+            selected = currentRoute == Screen.Home.route,
             onClick = {
                 doNavigate(Screen.Home.route, navController)
             }
@@ -62,7 +63,7 @@ fun MainPageNavigationBar(
             icon = {
                 Icon(
                     imageVector = (
-                            if (homeSelected.value)
+                            if (currentRoute == Screen.Cats.route)
                                 Icons.Filled.Pets
                             else
                                 Icons.Outlined.Pets
@@ -71,10 +72,26 @@ fun MainPageNavigationBar(
                 )
             },
             label = { Text(stringResource(id = R.string.cats)) },
-            selected = !homeSelected.value,
+            selected = currentRoute == Screen.Cats.route,
             onClick = {
                 doNavigate(Screen.Cats.route, navController)
             }
+        )
+
+        //Fosterer tab
+        NavigationBarItem(
+            icon = {
+                Icon(
+                    imageVector = if (currentRoute == Screen.Fosterer.route)
+                        Icons.Filled.People
+                    else
+                        Icons.Outlined.People,
+                    contentDescription = "Fosterers"
+                )
+            },
+            label = {Text("Fosterers")},
+            selected = currentRoute == Screen.Fosterer.route,
+            onClick = { doNavigate(Screen.Fosterer.route, navController)}
         )
     }
 }

@@ -23,7 +23,8 @@ data class Cat(
     @ColumnInfo(name = "admission_date")
     var admissionDate: LocalDateTime = LocalDateTime.now(),
     @ColumnInfo(name = "main_image_path")
-    var imagePath: String = ""
+    var imagePath: String = "",
+    var fostererId: Int = 0
 ) {
 
     fun isKitten(): Boolean {

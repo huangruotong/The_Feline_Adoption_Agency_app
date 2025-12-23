@@ -12,5 +12,6 @@ data class Fosterer(
     val phoneNumber: String,
     val region: String,
     val latitude: Double,
-    val longitude: Double
+    val longitude: Double,
+    val distanceFromAdopter: Double = 0.0
 )

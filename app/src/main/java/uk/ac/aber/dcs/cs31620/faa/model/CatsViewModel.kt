@@ -17,8 +17,9 @@ import uk.ac.aber.dcs.cs31620.faa.model.Cat
 import uk.ac.aber.dcs.cs31620.faa.model.Fosterer
 
 
+
 const val NUM_DAYS_RECENT: Long = 30
-const val DEFAULT_DISTANCE = 20
+
 
 class CatsViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: FaaRepository = FaaRepository(application)
@@ -31,6 +32,10 @@ class CatsViewModel(application: Application) : AndroidViewModel(application) {
 
     var catList: LiveData<List<Cat>> = repository.getAllCats()
         private set
+
+    fun getCatsByFosterer(fostererId: Int): List<Cat>{
+        return catList.value?.filter{ it.fostererId == fostererId } ?: listOf()
+    }
 
     private val ageConstraints = application.resources.getStringArray(R.array.age_range_array)
     private val anyAge = ageConstraints[0]
