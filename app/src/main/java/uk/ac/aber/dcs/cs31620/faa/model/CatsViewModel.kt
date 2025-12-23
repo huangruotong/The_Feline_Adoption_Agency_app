@@ -189,4 +189,17 @@ class CatsViewModel(application: Application) : AndroidViewModel(application) {
     fun getCatById(id: Int): Cat?{
         return catList.value?.find { it.id == id }
     }
+    fun calculateDistanceTo(fosterer: Fosterer): Int {
+        return (fosterer.id * 5) % 50
+    }
+
+    fun getSortedFosterers(fosterers: List<Fosterer>): List<Fosterer> {
+        return fosterers.sortedBy { calculateDistanceTo(it) }
+    }
+
+    fun getCat(id: Int): Cat? {
+        return catList.value?.find { it.id == id}
+    }
+
+
 }

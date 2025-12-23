@@ -85,7 +85,7 @@ private fun BuildNavigationGraph(
             AddCatScreenTopLevel(navController)
         }
         composable ( route = Screen.CatDetail.route + "/{catId}" ) { backStackEntry ->
-         val catId = backStackEntry.arguments?.getString("catId")?.toInt() ?: 0
+            val catId = backStackEntry.arguments?.getString("catId")?.toIntOrNull() ?: 0
             CatDetailScreenTopLevel(catId, catsViewModel, navController)
         }
         composable (Screen.Fosterer.route){

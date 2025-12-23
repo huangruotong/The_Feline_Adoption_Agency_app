@@ -27,6 +27,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -42,6 +43,14 @@ fun FostererScreen(
     //val sortedFosterer = catsViewModel.getSortedFosterers(fosterers)
     var showRadiusDialog by remember { mutableStateOf(false)}
     var selectRadius by remember{ mutableStateOf(10) }
+
+    val displayedFosterers = remember(fosterers, selectRadius) {
+        fosterers.filter { fosterer ->
+            catsViewModel.calculateDistanceTo(fosterer) <= selectRadius
+        }.sortedBy {
+            catsViewModel.calculateDistanceTo(it)
+        }
+    }
 
     TopLevelScaffold(
         navController = navController,
@@ -69,7 +78,7 @@ fun FostererScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 16.dp)
             ){
-                items(fosterers) { fosterer ->
+                items(displayedFosterers) { fosterer ->
                     FostererItem(
                         fosterer = fosterer,
                         onClick = {
@@ -94,14 +103,14 @@ fun FostererScreen(
             },
             title = {
                 Text(
-                    text = "Select Search Radius",
+                    text = "Distance to travel",
                     style = MaterialTheme.typography.headlineSmall
                 )
             },
             text = {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
                         text = "indcate how far",
@@ -134,7 +143,7 @@ fun FostererScreen(
             },
             dismissButton = {
                 TextButton(onClick = {showRadiusDialog = false}) {
-                    Text("dismiss")
+                    Text("Dismiss")
                 }
             }
         )

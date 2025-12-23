@@ -28,7 +28,7 @@ data class Cat(
 ) {
 
     fun isKitten(): Boolean {
-        val today = LocalDate.now()
+        val today = LocalDateTime.now()
         val fromDays = dob.until(today, ChronoUnit.DAYS)
 
         return (fromDays < 365)
