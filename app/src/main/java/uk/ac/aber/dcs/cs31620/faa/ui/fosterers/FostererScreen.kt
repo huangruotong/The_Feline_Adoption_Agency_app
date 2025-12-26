@@ -54,6 +54,7 @@ fun FostererScreen(
 
     TopLevelScaffold(
         navController = navController,
+        catsViewModel = catsViewModel,
         coroutineScope = coroutineScope
     ){
         innerPadding ->

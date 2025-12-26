@@ -52,7 +52,8 @@ fun HomeScreenTopLevel(
 
     HomeScreen(
         navController = navController,
-        recentCats = recentCats
+        recentCats = recentCats,
+        catsViewModel = catsViewModel
     )
 }
 
@@ -64,11 +65,13 @@ fun HomeScreenTopLevel(
 @Composable
 fun HomeScreen(
     navController: NavController,
-    recentCats: List<Cat>
+    recentCats: List<Cat>,
+    catsViewModel: CatsViewModel
 ) {
     val coroutineScope = rememberCoroutineScope()
     TopLevelScaffold(
         navController = navController,
+        catsViewModel = catsViewModel,
         coroutineScope = coroutineScope
     ) { innerPadding ->
         Surface(
@@ -152,6 +155,9 @@ private fun FeaturedCat(
 fun HomeScreenPreview(){
     FAATheme(dynamicColor = false) {
         val navController = rememberNavController()
-        HomeScreen(navController = navController, listOf())
+        HomeScreen(
+            navController = navController,
+            recentCats = listOf(),
+            catsViewModel = viewModel ())
     }
 }

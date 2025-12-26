@@ -50,13 +50,14 @@ fun TopLevelScaffold(
             topBar = {
                 MainPageTopAppBar(
                     navController = navController,
+                    catsViewModel = catsViewModel,
                     onClick = {
-                    coroutineScope.launch {
-                        if (drawerState.isOpen) {
-                            drawerState.close()
-                        } else {
-                            drawerState.open()
-                        }
+                        coroutineScope.launch {
+                            if (drawerState.isOpen) {
+                                drawerState.close()
+                            } else {
+                                drawerState.open()
+                            }
                     }
                 })
             },

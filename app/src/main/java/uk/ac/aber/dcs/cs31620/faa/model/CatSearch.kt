@@ -6,5 +6,7 @@ data class CatSearch(
     var breed: String = "",
     var gender: String = "",
     var ageRange: String = "",
-    var distance: Int = DEFAULT_DISTANCE
+    var distance: Int = DEFAULT_DISTANCE,
+    var region: String = "Any location"
+
 )

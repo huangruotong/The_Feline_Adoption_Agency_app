@@ -55,7 +55,8 @@ fun CatsScreenTopLevel(
         updateSearchCriteria = { catSearch ->
             catsViewModel.updateCatSearch(catSearch)
         },
-        navController = navController
+        navController = navController,
+        catsViewModel = catsViewModel
     )
 }
 
@@ -69,13 +70,15 @@ fun CatsScreen(
     catsList: List<Cat> = listOf(),
     catSearch: CatSearch = CatSearch(),
     updateSearchCriteria: (CatSearch) -> Unit = {},
-    navController: NavHostController
+    navController: NavHostController,
+    catsViewModel: CatsViewModel
 ) {
     val coroutineScope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
     TopLevelScaffold(
         navController = navController,
+        catsViewModel = catsViewModel,
         floatingActionButton = {
             FloatingActionButton(
                 onClick = {
@@ -164,6 +167,6 @@ fun CatsScreen(
 fun CatsScreenPreview(){
     FAATheme(dynamicColor = false) {
         val navController = rememberNavController()
-        CatsScreen(navController = navController)
+        //CatsScreen(navController = navController)
     }
 }
