@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.sp
 import uk.ac.aber.dcs.cs31620.faa.R
+import uk.ac.aber.dcs.cs31620.faa.model.Cat
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -64,7 +65,7 @@ fun CatDetailScreenTopLevel(
                 },
                 actions = {
                     IconButton(onClick = {
-                        /* option detail*/
+                        /* g更多功能 option detail*/
                     }) {
                         Icon(imageVector = Icons.Default.MoreVert, contentDescription = null )
                     }
@@ -158,7 +159,25 @@ fun CatDetailScreenTopLevel(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         //fosterer link
+                    if (viewModel.isAdopterLoggedIn) {
                         Row {
+                            Text("Fosterer: ", fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                            Text(
+                                text = "Ruotong",
+                                modifier = Modifier.clickable {
+                                    navController.navigate("fosterer_cats/${it.fostererId}")
+                                },
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 18.sp,
+                                textDecoration = TextDecoration.Underline
+                            )
+                        }
+                    } else {
+                        Text("Log in to see fosterer details",
+                            color = Color.Gray,
+                            fontSize = 14.sp)
+                    }
+                        /*Row {
                             Text("Fosterer: ", fontWeight = FontWeight.Bold, fontSize = 18.sp)
                             Text(
                                 text = "Ruotong",
@@ -169,7 +188,7 @@ fun CatDetailScreenTopLevel(
                                 fontSize = 18.sp,
                                 textDecoration = TextDecoration.Underline
                             )
-                        }
+                        }*/
                     }
                 }
             }

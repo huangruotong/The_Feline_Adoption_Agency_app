@@ -80,7 +80,8 @@ abstract class FaaRoomDatabase : RoomDatabase(){
                 "Lorem ipsum dolor...",
                 upToOneYear,
                 veryRecentAdmission,
-                "file:///android_asset/images/cat1.png"
+                "file:///android_asset/images/cat1.png",
+                fostererId = 1
             )
 
             val from1to2YearsCat = Cat(
@@ -91,7 +92,8 @@ abstract class FaaRoomDatabase : RoomDatabase(){
                 "Lorem ipsum dolor sit amet, consectetur...",
                 from1to2Years,
                 admissionsDate,
-                "file:///android_asset/images/cat1.png"
+                "file:///android_asset/images/cat1.png",
+                fostererId = 2
             )
 
             val from2to5YearsCat = Cat(
@@ -102,7 +104,8 @@ abstract class FaaRoomDatabase : RoomDatabase(){
                 "Lorem ipsum dolor sit amet, consectetur...",
                 from2to5Years,
                 admissionsDate,
-                "file:///android_asset/images/cat1.png"
+                "file:///android_asset/images/cat1.png",
+                fostererId = 3
             )
 
             val over5YearsCat = Cat(
@@ -113,7 +116,8 @@ abstract class FaaRoomDatabase : RoomDatabase(){
                 "Lorem ipsum dolor sit amet, consectetur...",
                 over5Years,
                 admissionsDate,
-                "file:///android_asset/images/cat1.png"
+                "file:///android_asset/images/cat1.png",
+                fostererId = 4
             )
 
             val catList = mutableListOf(

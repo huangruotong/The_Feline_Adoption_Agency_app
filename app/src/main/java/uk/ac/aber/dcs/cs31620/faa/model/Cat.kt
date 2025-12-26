@@ -25,6 +25,7 @@ data class Cat(
     @ColumnInfo(name = "main_image_path")
     var imagePath: String = "",
     var fostererId: Int = 0
+
 ) {
 
     fun isKitten(): Boolean {

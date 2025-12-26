@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -38,6 +37,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import uk.ac.aber.dcs.cs31620.faa.R
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.getValue
+import uk.ac.aber.dcs.cs31620.faa.model.Cat
 
 
 @Composable
@@ -45,36 +47,38 @@ fun FostererCatsScreen(
     navController: NavHostController,
     catsViewModel: CatsViewModel,
     fostererId: Int
-){
-    val cats = catsViewModel.getCatsByFosterer(fostererId)
-    val coroutineScope = rememberCoroutineScope()
+) {
+    //val cats = catsViewModel.getCatsByFosterer(fostererId)
+    //val coroutineScope = rememberCoroutineScope()
+    val allCats by catsViewModel.catList.observeAsState(initial = listOf())
+    val fostererCats = allCats.filter { it.fostererId == fostererId }
 
-    Scaffold (
+    Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = {Text("Ruotong", fontWeight = FontWeight.SemiBold)},
+                title = { Text("Ruotong", fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
-                    IconButton(onClick = {navController.navigateUp()}) {
+                    IconButton(onClick = { navController.navigateUp() }) {
                         Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back")
                     }
                 }
             )
         }
-    ){innerPadding ->
-        Column (
+    ) { innerPadding ->
+        Column(
             modifier = Modifier.padding(innerPadding).fillMaxSize().padding(horizontal = 16.dp)
-        ){
+        ) {
             Spacer(modifier = Modifier.height(16.dp))
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth()
-            ){
-                Surface (
+            ) {
+                Surface(
                     modifier = Modifier.size(100.dp),
                     shape = CircleShape,
                     color = Color.LightGray
-                ){
+                ) {
                     Image(
                         painter = painterResource(id = R.drawable.cat1),
                         contentDescription = "Fosterer",
@@ -101,21 +105,21 @@ fun FostererCatsScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            LazyColumn (
+            LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
-            ){
-                items(cats){cat ->
+            ) {
+                items(fostererCats) { individualCat ->
                     Row(
-                        modifier = Modifier.fillMaxWidth().clickable{
-                            navController.navigate(Screen.CatDetail.route + "/${cat.id}")
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            navController.navigate(Screen.CatDetail.route + "/${individualCat.id}")
                         },
                         verticalAlignment = Alignment.CenterVertically
-                    ){
-                        Surface (
+                    ) {
+                        Surface(
                             modifier = Modifier.size(50.dp),
                             shape = CircleShape
-                        ){
+                        ) {
                             Image(
                                 painter = painterResource(id = R.drawable.cat1),
                                 contentDescription = null,
@@ -126,7 +130,7 @@ fun FostererCatsScreen(
                         Spacer(modifier = Modifier.width(16.dp))
 
                         Text(
-                            text = cat.name,
+                            text = individualCat.name,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -135,7 +139,6 @@ fun FostererCatsScreen(
             }
         }
     }
-
 }
 
 

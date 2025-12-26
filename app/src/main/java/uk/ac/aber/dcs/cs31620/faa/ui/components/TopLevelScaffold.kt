@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import uk.ac.aber.dcs.cs31620.faa.model.CatsViewModel
 
 /**
  * Creates the page scaffold to contain top app bar, navigation drawer,
@@ -23,6 +24,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun TopLevelScaffold(
     navController: NavController,
+    catsViewModel: CatsViewModel,
     floatingActionButton: @Composable () -> Unit = { },
     snackbarContent: @Composable (SnackbarData) -> Unit = {},
     coroutineScope: CoroutineScope,
@@ -46,7 +48,9 @@ fun TopLevelScaffold(
 
         Scaffold(
             topBar = {
-                MainPageTopAppBar(onClick = {
+                MainPageTopAppBar(
+                    navController = navController,
+                    onClick = {
                     coroutineScope.launch {
                         if (drawerState.isOpen) {
                             drawerState.close()

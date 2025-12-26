@@ -20,8 +20,35 @@ import uk.ac.aber.dcs.cs31620.faa.model.Fosterer
 
 const val NUM_DAYS_RECENT: Long = 30
 
-
 class CatsViewModel(application: Application) : AndroidViewModel(application) {
+
+    var adopterAddress by mutableStateOf("")
+    var adopterPhone by mutableStateOf("")
+    var adopterRegion by mutableStateOf("")
+    var adopterLatitude by mutableStateOf(52.415) // 默认值 [cite: 40]
+    var adopterLongitude by mutableStateOf(-4.083)
+
+    fun updateAdopterDetails(addr: String, ph: String, reg: String, lat: Double, lon: Double) {
+        adopterAddress = addr
+        adopterPhone = ph
+        adopterRegion = reg
+        adopterLatitude = lat
+        adopterLongitude = lon
+    }
+
+    var isAdopterLoggedIn by mutableStateOf(false)
+        private set
+
+    fun toggleAdopterLogin(loggedIn: Boolean){
+        isAdopterLoggedIn = loggedIn
+    }
+    fun loginAsAdopter() {
+        isAdopterLoggedIn = true
+    }
+    fun logoutAdopter() {
+        isAdopterLoggedIn = false
+    }
+
     private val repository: FaaRepository = FaaRepository(application)
 
     var fostererList: LiveData<List<Fosterer>> = repository.getAllFosterers()

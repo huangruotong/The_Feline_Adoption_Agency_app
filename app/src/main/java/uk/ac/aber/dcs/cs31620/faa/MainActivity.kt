@@ -17,6 +17,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import uk.ac.aber.dcs.cs31620.faa.model.CatsViewModel
+import uk.ac.aber.dcs.cs31620.faa.ui.adopter.AdopterProfileScreen
 import uk.ac.aber.dcs.cs31620.faa.ui.authentication.LoginScreen
 import uk.ac.aber.dcs.cs31620.faa.ui.cats.AddCatScreenTopLevel
 import uk.ac.aber.dcs.cs31620.faa.ui.cats.CatsScreen
@@ -79,7 +80,10 @@ private fun BuildNavigationGraph(
             CatsScreenTopLevel(navController, catsViewModel)
         }
         composable(Screen.Login.route) {
-            LoginScreen(navController, modifier)
+            LoginScreen(navController = navController,
+                modifier = modifier,
+                catsViewModel = catsViewModel
+                )
         }
         composable(Screen.AddCat.route) {
             AddCatScreenTopLevel(navController)
@@ -94,6 +98,9 @@ private fun BuildNavigationGraph(
         composable ("fosterer_cats/{fostererId}"){ backStackEntry ->
             val fostererId = backStackEntry.arguments?.getString("fostererId")?.toInt() ?: 0
             FostererCatsScreen(navController, catsViewModel, fostererId)
+        }
+        composable ("adopter_profile"){
+            AdopterProfileScreen(navController, catsViewModel)
         }
 
 
