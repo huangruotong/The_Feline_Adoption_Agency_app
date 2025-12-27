@@ -1,6 +1,8 @@
 package uk.ac.aber.dcs.cs31620.faa.ui.components
 
+import androidx.compose.animation.core.animateDecay
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -13,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -41,15 +44,21 @@ fun SearchArea(
     breedList: List<String>,
     genderList: List<String>,
     ageList: List<String>,
-    updateSearch: (CatSearch) -> Unit = {}
+    regionList: List<String>,
+    isLoggedIn: Boolean,
+    updateSearch: (CatSearch) -> Unit = {},
+    onNavigateToLogin: () -> Unit = {}
 ){
     var dialogIsOpen by rememberSaveable {mutableStateOf(false)}
+    var showLoginPrompt by rememberSaveable { mutableStateOf(false) }
+
     Card(
         shape = RectangleShape,
         elevation =
             CardDefaults.cardElevation(defaultElevation = 4.dp),
         modifier = modifier
     ) {
+        //breed gender
         Row {
             ButtonSpinner(
                 items = breedList,
@@ -86,7 +95,7 @@ fun SearchArea(
             )
         }
 
-        // Second row
+        // Second row, age distance
         Row {
             ButtonSpinner(
                 items = ageList,
@@ -104,8 +113,34 @@ fun SearchArea(
                     )
                 }
             )
-
             OutlinedButton(
+                onClick = {
+                    if (isLoggedIn) {
+                        dialogIsOpen = true
+                    } else {
+                        showLoginPrompt = true
+                    }
+                },
+                modifier = Modifier.weight(1f).padding(end = 8.dp, bottom = 8.dp)
+            ) {
+                Text(
+                    text = stringResource(id = R.string.distance, catSearch.distance),
+                    fontSize = 16.sp
+                )
+            }
+        }
+
+        //region
+        Row{
+            ButtonSpinner(
+                items = regionList,
+                modifier = Modifier.weight(1f).padding(start = 8.dp, end = 8.dp, bottom = 8.dp),
+                itemClick = {updateSearch(catSearch.copy(region = it))}
+            )
+            Spacer(modifier = Modifier.weight(1f))
+        }
+
+            /*OutlinedButton(
                 onClick = {
                     // To be defined in section 2
                     dialogIsOpen = true
@@ -118,7 +153,7 @@ fun SearchArea(
                     text = stringResource(id = R.string.distance, catSearch.distance),
                     fontSize = 16.sp
                 )
-            }
+            }*/
             DistanceDialog(
                 distance = catSearch.distance,
                 dialogIsOpen = dialogIsOpen,
@@ -134,6 +169,26 @@ fun SearchArea(
                             distance = it
                         )
                     )
+                }
+            )
+
+        if (showLoginPrompt){
+            androidx.compose.material3.AlertDialog(
+                onDismissRequest = {showLoginPrompt = false},
+                title = {Text("Login Reuired")},
+                text = {Text("Please log in or register as an adopter to use the fosterer search and contact features.")},
+                confirmButton = {
+                    androidx.compose.material3.TextButton(
+                        onClick = {
+                            showLoginPrompt = false
+                            onNavigateToLogin()
+                        }
+                    ) { Text("Log IN")}
+                },
+                dismissButton = {
+                    androidx.compose.material3.TextButton(onClick = { showLoginPrompt = false }) {
+                        Text("Cancel")
+                    }
                 }
             )
         }

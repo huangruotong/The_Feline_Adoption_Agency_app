@@ -24,7 +24,10 @@ data class Cat(
     var admissionDate: LocalDateTime = LocalDateTime.now(),
     @ColumnInfo(name = "main_image_path")
     var imagePath: String = "",
-    var fostererId: Int = 0
+    var fostererId: Int = 0,
+    var latitude: Double = 0.0,
+    var longitude: Double = 0.0,
+    val region: String = ""
 
 ) {
 

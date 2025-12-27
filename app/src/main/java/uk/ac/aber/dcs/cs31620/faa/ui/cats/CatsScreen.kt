@@ -117,7 +117,7 @@ fun CatsScreen(
             val breedList = stringArrayResource(id = R.array.breed_array).toList()
             val genderList = stringArrayResource(id = R.array.gender_array).toList()
             val ageList = stringArrayResource(id = R.array.age_range_array).toList()
-
+            val regionList = listOf("Any location", "London", "Manchester", "Birmingham", "Aberystwyth")
             val state = rememberLazyGridState()
 
             val context = LocalContext.current
@@ -126,10 +126,17 @@ fun CatsScreen(
                 catSearch = catSearch,
                 breedList = breedList,
                 genderList = genderList,
-                ageList = ageList
-            ){
-                updateSearchCriteria(it)
-            }
+                ageList = ageList,
+                regionList = regionList,
+                isLoggedIn = catsViewModel.isAdopterLoggedIn,
+                updateSearch = {newSearch ->
+                    updateSearchCriteria(newSearch)
+                },
+                onNavigateToLogin = {
+                    navController.navigate(Screen.Login.route)
+                }
+
+            )
 
            LazyVerticalGrid(
                 columns = GridCells.Fixed(2),

@@ -74,7 +74,8 @@ class CatsViewModel(application: Application) : AndroidViewModel(application) {
             breed = anyBreed,
             gender = anyGender,
             ageRange = anyAge,
-            distance = DEFAULT_DISTANCE
+            distance = DEFAULT_DISTANCE,
+
         )
     )
         private set
@@ -228,5 +229,35 @@ class CatsViewModel(application: Application) : AndroidViewModel(application) {
         return catList.value?.find { it.id == id}
     }
 
+    private fun caluateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double{
+        val r = 3958.8
+        val dLat = Math.toRadians(lat2 - lat1)
+        val dLon = Math.toRadians(lon2 - lon1)
+        val a = Math.sin(dLat /2) * Math.sin(dLat / 2) +
+                Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2)
+        val c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+        return r * c
+    }
 
+    fun getFilteredFosterers(fosterers: List<Fosterer>): List<Fosterer> {
+        return fosterers
+            .map {fosterer ->
+                val distance = caluateDistance(
+                    adopterLatitude, adopterLongitude,fosterer.latitude, fosterer.longitude
+                )
+                fosterer to distance
+            }
+            .filter { it.second <= catSearch.distance }
+            .sortedBy { it.second }
+            .map { it.first }
+    }
+
+    fun getSortedCats(cats: List<Cat>): List<Cat>{
+        if(!isAdopterLoggedIn) return cats
+
+        return cats.sortedBy { cat ->
+            caluateDistance(adopterLatitude, adopterLongitude, cat.latitude, cat.longitude)
+        }
+    }
 }
