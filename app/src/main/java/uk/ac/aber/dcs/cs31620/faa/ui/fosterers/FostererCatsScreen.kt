@@ -39,7 +39,9 @@ import androidx.compose.ui.unit.sp
 import uk.ac.aber.dcs.cs31620.faa.R
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.getValue
+import com.bumptech.glide.integration.compose.GlideImage
 import uk.ac.aber.dcs.cs31620.faa.model.Cat
+import androidx.core.net.toUri
 
 
 @Composable
@@ -52,11 +54,13 @@ fun FostererCatsScreen(
     //val coroutineScope = rememberCoroutineScope()
     val allCats by catsViewModel.catList.observeAsState(initial = listOf())
     val fostererCats = allCats.filter { it.fostererId == fostererId }
+    val fostererList by catsViewModel.fostererList.observeAsState(listOf())
+    val currentFosterer = fostererList.find { it.id == fostererId }
 
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Ruotong", fontWeight = FontWeight.SemiBold) },
+                title = { Text(currentFosterer?.name ?: "Fosterer", fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateUp() }) {
                         Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back")
@@ -79,10 +83,12 @@ fun FostererCatsScreen(
                     shape = CircleShape,
                     color = Color.LightGray
                 ) {
+
                     Image(
-                        painter = painterResource(id = R.drawable.cat1),
+                        painter = painterResource(id = R.drawable.kitten_small),
                         contentDescription = "Fosterer",
-                        contentScale = ContentScale.Crop
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
                     )
                 }
 

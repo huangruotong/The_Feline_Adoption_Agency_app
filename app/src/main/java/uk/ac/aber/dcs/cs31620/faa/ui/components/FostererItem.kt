@@ -1,10 +1,12 @@
 package uk.ac.aber.dcs.cs31620.faa.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,12 +25,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import com.bumptech.glide.integration.compose.GlideImage
 import uk.ac.aber.dcs.cs31620.faa.model.Fosterer
+import uk.ac.aber.dcs.cs31620.faa.R
 
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun FostererItem(
     fosterer: Fosterer,
@@ -45,9 +52,18 @@ fun FostererItem(
         Column(modifier = Modifier.padding(20.dp)){
             Row(verticalAlignment = Alignment.CenterVertically){
                 Box(
-                    modifier = Modifier.size(80.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onSurfaceVariant)
+                    modifier = Modifier
+                        .size(80.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.onSurfaceVariant)
                 ){
                     //头像
+                    Image(
+                        painter = painterResource(id = R.drawable.kitten_small),
+                        contentDescription = "Fosterer Avatar",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
                 }
 
                 Spacer(modifier = Modifier.width(20.dp))

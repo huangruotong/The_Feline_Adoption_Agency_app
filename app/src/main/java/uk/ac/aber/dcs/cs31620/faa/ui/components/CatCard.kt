@@ -44,14 +44,14 @@ fun CatCard(
     modifier: Modifier = Modifier,
     cat: Cat,
     selectAction: (Cat) -> Unit = {},
-    deleteAction: (Cat) -> Unit = {}
+    //deleteAction: (Cat) -> Unit = {}
 ){
     Card(
         modifier = modifier
             .fillMaxSize()
     ) {
         ConstraintLayout {
-            val (imageRef, nameRef, deleteRef) = createRefs()
+            val (imageRef, nameRef) = createRefs()
 
             // There is a more efficient way to use Glide in LazyLists
             // The problem is that we are using a LazyVerticalGrid in the
@@ -74,7 +74,7 @@ fun CatCard(
 
             Text(
                 text = cat.name,
-                fontSize = 20.sp,
+                fontSize = 25.sp,
                 modifier = Modifier
                     .padding(start = 8.dp)
                     .constrainAs(nameRef) {
@@ -84,6 +84,7 @@ fun CatCard(
                     }
             )
 
+            /*
             IconButton(
                 onClick = { deleteAction(cat) },
                 modifier = Modifier.constrainAs(deleteRef) {
@@ -97,7 +98,7 @@ fun CatCard(
                     tint = MaterialTheme.colorScheme.error,
                     contentDescription = stringResource(R.string.remove_cat)
                 )
-            }
+            }*/
         }
     }
 }

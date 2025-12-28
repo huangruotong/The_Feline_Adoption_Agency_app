@@ -141,18 +141,18 @@ abstract class FaaRoomDatabase : RoomDatabase(){
                     phoneNumber = "0123456789",
                     region = "Ceredigion",
                     latitude = 52.415,
-                    longitude = -4.083
+                    longitude = -4.083,
+                    imagePath = "file:///android_assets/images/kitten_small.jpeg"
                 ),
                 Fosterer(
                     name = "Jane Doe",
                     phoneNumber = "0987654321",
                     region = "Ceredigion",
                     latitude = 52.415,
-                    longitude = -4.085
+                    longitude = -4.085,
+                    imagePath = "file:///android_res/drawable/kitten_small.png"
                 )
             )
-            val catDao = instance.catDao()
-            catDao.insertMultipleCats(catList)
 
             val fostererDao = instance.fostererDao()
             fostererList.forEach{ fostererDao.insert(it)}

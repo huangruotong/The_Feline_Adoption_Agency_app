@@ -13,5 +13,6 @@ data class Fosterer(
     val region: String,
     val latitude: Double,
     val longitude: Double,
-    val distanceFromAdopter: Double = 0.0
+    val distanceFromAdopter: Double = 0.0,
+    val imagePath: String = ""
 )
