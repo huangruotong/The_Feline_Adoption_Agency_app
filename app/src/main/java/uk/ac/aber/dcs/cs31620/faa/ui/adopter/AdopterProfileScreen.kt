@@ -90,6 +90,7 @@ fun AdopterProfileScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.height(16.dp))
+
             //headpictrue
             Image(
                 painter = painterResource(id = R.drawable.kitten_small),
@@ -192,24 +193,7 @@ fun ProfileInputField(
 
 
             /*
-            OutlinedTextField(
-                value = address,
-                onValueChange = { address = it },
-                label = { Text("Address / Location") },
-                modifier = Modifier.fillMaxWidth(),
-                trailingIcon = {
-                    IconButton(onClick = {
-                        lat = "52.415" // 默认纬度
-                        lon = "-4.083" // 默认经度
-                        showCoordinates = true
-                    }) {
-                        Icon(
-                            imageVector = Icons.Default.MyLocation,
-                            contentDescription = "Locate Me"
-                        )
-                    }
-                }
-            )
+
 
             OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("Phone Number") }, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(value = region, onValueChange = { region = it }, label = { Text("Region") }, modifier = Modifier.fillMaxWidth())
@@ -235,21 +219,6 @@ fun ProfileInputField(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
 
-            Button(
-                onClick = {
-                    catsViewModel.updateAdopterDetails(
-                        address,
-                        phone,
-                        region,
-                        lat.toDoubleOrNull() ?: 52.415,
-                        lon.toDoubleOrNull() ?: -4.083
-                    )
-                    navController.navigateUp()
-                },
-                modifier = Modifier.fillMaxWidth()
-            ){
-                Text("Save Changes")
             }
         }*/

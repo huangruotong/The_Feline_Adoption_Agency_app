@@ -231,11 +231,11 @@ class CatsViewModel(application: Application) : AndroidViewModel(application) {
 
     private fun caluateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double{
         val r = 3958.8
-        val dLat = Math.toRadians(lat2 - lat1)
-        val dLon = Math.toRadians(lon2 - lon1)
-        val a = Math.sin(dLat /2) * Math.sin(dLat / 2) +
+        val Lati = Math.toRadians(lat2 - lat1)
+        val Long = Math.toRadians(lon2 - lon1)
+        val a = Math.sin(Lati /2) * Math.sin(Lati / 2) +
                 Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2)
+                Math.sin(Long / 2) * Math.sin(Long / 2)
         val c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
         return r * c
     }

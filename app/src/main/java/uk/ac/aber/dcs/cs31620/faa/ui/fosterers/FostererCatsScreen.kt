@@ -50,8 +50,7 @@ fun FostererCatsScreen(
     catsViewModel: CatsViewModel,
     fostererId: Int
 ) {
-    //val cats = catsViewModel.getCatsByFosterer(fostererId)
-    //val coroutineScope = rememberCoroutineScope()
+
     val allCats by catsViewModel.catList.observeAsState(initial = listOf())
     val fostererCats = allCats.filter { it.fostererId == fostererId }
     val fostererList by catsViewModel.fostererList.observeAsState(listOf())
@@ -95,8 +94,8 @@ fun FostererCatsScreen(
                 Spacer(modifier = Modifier.width(16.dp))
 
                 Column {
-                    Text(text = "Name: Ruotong", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                    Text(text = "Number: 0734411111", color = Color.Black, fontSize = 14.sp)
+                    Text(text = "Name: ${currentFosterer?.name}", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(text = "Number: ${currentFosterer?.phoneNumber}", color = Color.Black, fontSize = 14.sp)
                     Text(text = "Location: Aberystwyth", color = Color.Black, fontSize = 14.sp)
                 }
             }

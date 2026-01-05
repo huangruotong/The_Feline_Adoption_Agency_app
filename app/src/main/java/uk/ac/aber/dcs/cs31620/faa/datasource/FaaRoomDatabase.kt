@@ -145,7 +145,7 @@ abstract class FaaRoomDatabase : RoomDatabase(){
                     imagePath = "file:///android_assets/images/kitten_small.jpeg"
                 ),
                 Fosterer(
-                    name = "Jane Doe",
+                    name = "Tom",
                     phoneNumber = "0987654321",
                     region = "Ceredigion",
                     latitude = 52.415,

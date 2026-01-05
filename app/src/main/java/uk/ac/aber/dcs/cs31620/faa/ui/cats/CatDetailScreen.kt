@@ -65,7 +65,7 @@ fun CatDetailScreenTopLevel(
                 },
                 actions = {
                     IconButton(onClick = {
-                        /* g更多功能 option detail*/
+                        /* 分享键的功能*/
                     }) {
                         Icon(imageVector = Icons.Default.MoreVert, contentDescription = null )
                     }

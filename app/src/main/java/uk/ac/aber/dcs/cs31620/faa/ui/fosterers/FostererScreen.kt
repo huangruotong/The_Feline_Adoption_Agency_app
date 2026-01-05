@@ -114,7 +114,7 @@ fun FostererScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "indcate how far",
+                        text = "Indicate how far you are willing to travel to adopt",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
@@ -128,7 +128,6 @@ fun FostererScreen(
                         value = tempRadius,
                         onValueChange = { tempRadius = it },
                         valueRange = 0f..100f,
-                        steps = 19,
                         modifier = Modifier.padding(horizontal = 8.dp)
                     )
                 }
@@ -139,7 +138,7 @@ fun FostererScreen(
                     selectRadius = tempRadius.toInt()
                     showRadiusDialog = false
                 }) {
-                    Text("confirm", fontWeight = FontWeight.Bold)
+                    Text("Confirm", fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {

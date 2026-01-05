@@ -44,7 +44,7 @@ fun CatCard(
     modifier: Modifier = Modifier,
     cat: Cat,
     selectAction: (Cat) -> Unit = {},
-    //deleteAction: (Cat) -> Unit = {}
+
 ){
     Card(
         modifier = modifier
@@ -103,11 +103,4 @@ fun CatCard(
     }
 }
 
-/*@Preview
-@Composable
-private fun CatCardPreview(){
-    FAATheme(darkTheme = true,
-        dynamicColor = false) {
-        CatCard(cat = cats[0])
-    }
-}*/
+
